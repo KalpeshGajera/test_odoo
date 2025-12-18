@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_contract_form_inherit_leave_salary_rules" model="ir.ui.view">
+        <field name="name">hr.contract.form.leave.salary.rules</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//group" position="inside">
+                <group string="Leave Salary Rules">
+                    <field name="x_collar_type" />
+                    <field name="x_annual_leave_entitlement" />
+                    <field name="x_has_company_car" attrs="{'invisible': [('x_collar_type', '!=', 'white')]}" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

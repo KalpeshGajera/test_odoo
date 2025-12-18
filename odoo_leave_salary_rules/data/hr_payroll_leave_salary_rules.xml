@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inputs -->
+    <record id="input_paid_leave_days" model="hr.payslip.input.type">
+        <field name="name">Paid Leave Days</field>
+        <field name="code">PAID_LEAVE_DAYS</field>
+        <field name="description">Number of paid leave days to calculate leave salary for (enter days in the input Amount).</field>
+    </record>
+
+    <!-- Salary Rule Categories -->
+    <record id="cat_lsr_root" model="hr.salary.rule.category">
+        <field name="name">Leave Salary Rules</field>
+        <field name="code">LSR</field>
+    </record>
+
+    <record id="cat_lsr_basic" model="hr.salary.rule.category">
+        <field name="name">Basic</field>
+        <field name="code">LSR_BASIC</field>
+        <field name="parent_id" ref="cat_lsr_root" />
+    </record>
+
+    <record id="cat_lsr_allow" model="hr.salary.rule.category">
+        <field name="name">Allowances</field>
+        <field name="code">LSR_ALLOW</field>
+        <field name="parent_id" ref="cat_lsr_root" />
+    </record>
+
+    <record id="cat_lsr_leave" model="hr.salary.rule.category">
+        <field name="name">Leave</field>
+        <field name="code">LSR_LEAVE</field>
+        <field name="parent_id" ref="cat_lsr_root" />
+    </record>
+
+    <!-- Salary Structure Type (created here to avoid relying on version-specific external IDs) -->
+    <record id="structure_type_lsr_employee" model="hr.payroll.structure.type">
+        <field name="name">Employee (Leave Salary Rules)</field>
+        <field name="code">LSR_EMP</field>
+    </record>
+
+    <!-- Salary Structures -->
+    <record id="structure_wc_standard" model="hr.payroll.structure">
+        <field name="name">White Collar (Standard) - 60/30/10</field>
+        <field name="code">WC_STD</field>
+        <field name="type_id" ref="structure_type_lsr_employee" />
+    </record>
+
+    <record id="structure_wc_company_car" model="hr.payroll.structure">
+        <field name="name">White Collar (Company Car) - 60/30/10</field>
+        <field name="code">WC_CAR</field>
+        <field name="type_id" ref="structure_type_lsr_employee" />
+    </record>
+
+    <record id="structure_bc" model="hr.payroll.structure">
+        <field name="name">Blue Collar - Basic</field>
+        <field name="code">BC_STD</field>
+        <field name="type_id" ref="structure_type_lsr_employee" />
+    </record>
+
+    <record id="structure_wc_leave_settlement" model="hr.payroll.structure">
+        <field name="name">White Collar - Leave Settlement (Advance)</field>
+        <field name="code">WC_LSET</field>
+        <field name="type_id" ref="structure_type_lsr_employee" />
+    </record>
+
+    <record id="structure_bc_leave_settlement" model="hr.payroll.structure">
+        <field name="name">Blue Collar - Leave Settlement (Advance)</field>
+        <field name="code">BC_LSET</field>
+        <field name="type_id" ref="structure_type_lsr_employee" />
+    </record>
+
+    <!-- White Collar - Standard breakdown rules (Contract Wage treated as TOTAL salary) -->
+    <record id="rule_wc_basic_60" model="hr.salary.rule">
+        <field name="name">Basic (60%)</field>
+        <field name="code">WC_BASIC</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_lsr_basic" />
+        <field name="struct_id" ref="structure_wc_standard" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'white') and (not contract.x_has_company_car)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0) * 0.60</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_wc_housing_30" model="hr.salary.rule">
+        <field name="name">Housing Allowance (30%)</field>
+        <field name="code">WC_HOUSING</field>
+        <field name="sequence">110</field>
+        <field name="category_id" ref="cat_lsr_allow" />
+        <field name="struct_id" ref="structure_wc_standard" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'white') and (not contract.x_has_company_car)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0) * 0.30</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_wc_transport_10" model="hr.salary.rule">
+        <field name="name">Transportation Allowance (10%)</field>
+        <field name="code">WC_TRANSPORT</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="cat_lsr_allow" />
+        <field name="struct_id" ref="structure_wc_standard" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'white') and (not contract.x_has_company_car)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0) * 0.10</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <!-- White Collar - Company Car breakdown rules (labels change only) -->
+    <record id="rule_wc_car_basic_60" model="hr.salary.rule">
+        <field name="name">Basic (60%)</field>
+        <field name="code">WC_CAR_BASIC</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_lsr_basic" />
+        <field name="struct_id" ref="structure_wc_company_car" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'white') and (contract.x_has_company_car)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0) * 0.60</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_wc_car_accommodation_30" model="hr.salary.rule">
+        <field name="name">Accommodation (30%)</field>
+        <field name="code">WC_CAR_ACCOM</field>
+        <field name="sequence">110</field>
+        <field name="category_id" ref="cat_lsr_allow" />
+        <field name="struct_id" ref="structure_wc_company_car" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'white') and (contract.x_has_company_car)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0) * 0.30</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_wc_car_others_10" model="hr.salary.rule">
+        <field name="name">Others (10%)</field>
+        <field name="code">WC_CAR_OTHERS</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="cat_lsr_allow" />
+        <field name="struct_id" ref="structure_wc_company_car" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'white') and (contract.x_has_company_car)</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0) * 0.10</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <!-- Blue Collar - Basic only (Contract Wage treated as BASIC salary) -->
+    <record id="rule_bc_basic" model="hr.salary.rule">
+        <field name="name">Basic</field>
+        <field name="code">BC_BASIC</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_lsr_basic" />
+        <field name="struct_id" ref="structure_bc" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = (contract.x_collar_type == 'blue')</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (contract.wage or 0.0)</field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <!-- Leave Salary (included in payroll only for short leave) -->
+    <record id="rule_wc_leave_salary_short" model="hr.salary.rule">
+        <field name="name">Leave Salary (Payroll - Short Leave)</field>
+        <field name="code">WC_LEAVE_PAY</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="cat_lsr_leave" />
+        <field name="struct_id" ref="structure_wc_standard" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = False
+if contract.x_collar_type == 'white':
+    ent = contract.x_annual_leave_entitlement or '30'
+    days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+    if ent == '21':
+        result = (days &gt; 0.0) and (days &lt;= 15.0)
+    else:
+        result = (days &gt; 0.0) and (days &lt; 21.0)
+        </field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+leave_days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+result = ((contract.wage or 0.0) * 0.90) * (12.0 / 365.0) * leave_days
+        </field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_wc_leave_salary_short_car" model="hr.salary.rule">
+        <field name="name">Leave Salary (Payroll - Short Leave)</field>
+        <field name="code">WC_CAR_LEAVE_PAY</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="cat_lsr_leave" />
+        <field name="struct_id" ref="structure_wc_company_car" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = False
+if contract.x_collar_type == 'white' and contract.x_has_company_car:
+    ent = contract.x_annual_leave_entitlement or '30'
+    days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+    if ent == '21':
+        result = (days &gt; 0.0) and (days &lt;= 15.0)
+    else:
+        result = (days &gt; 0.0) and (days &lt; 21.0)
+        </field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+leave_days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+result = ((contract.wage or 0.0) * 0.90) * (12.0 / 365.0) * leave_days
+        </field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_bc_leave_salary_short" model="hr.salary.rule">
+        <field name="name">Leave Salary (Payroll - Short Leave)</field>
+        <field name="code">BC_LEAVE_PAY</field>
+        <field name="sequence">200</field>
+        <field name="category_id" ref="cat_lsr_leave" />
+        <field name="struct_id" ref="structure_bc" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = False
+if contract.x_collar_type == 'blue':
+    ent = contract.x_annual_leave_entitlement or '30'
+    days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+    if ent == '21':
+        result = (days &gt; 0.0) and (days &lt;= 15.0)
+    else:
+        result = (days &gt; 0.0) and (days &lt; 21.0)
+        </field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+leave_days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+result = ((contract.wage or 0.0) * (12.0 / 365.0) * leave_days)
+        </field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <!-- Leave Settlement (paid before travel for long leave) -->
+    <record id="rule_wc_leave_settlement" model="hr.salary.rule">
+        <field name="name">Leave Settlement (Advance)</field>
+        <field name="code">WC_LEAVE_SETTLE</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_lsr_leave" />
+        <field name="struct_id" ref="structure_wc_leave_settlement" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = False
+if contract.x_collar_type == 'white':
+    ent = contract.x_annual_leave_entitlement or '30'
+    days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+    if ent == '21':
+        result = days &gt; 15.0
+    else:
+        result = days &gt;= 21.0
+        </field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+leave_days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+result = ((contract.wage or 0.0) * 0.90) * (12.0 / 365.0) * leave_days
+        </field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+
+    <record id="rule_bc_leave_settlement" model="hr.salary.rule">
+        <field name="name">Leave Settlement (Advance)</field>
+        <field name="code">BC_LEAVE_SETTLE</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_lsr_leave" />
+        <field name="struct_id" ref="structure_bc_leave_settlement" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">
+result = False
+if contract.x_collar_type == 'blue':
+    ent = contract.x_annual_leave_entitlement or '30'
+    days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+    if ent == '21':
+        result = days &gt; 15.0
+    else:
+        result = days &gt;= 21.0
+        </field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">
+leave_days = (inputs.PAID_LEAVE_DAYS.amount if hasattr(inputs, 'PAID_LEAVE_DAYS') else 0.0) or 0.0
+result = ((contract.wage or 0.0) * (12.0 / 365.0) * leave_days)
+        </field>
+        <field name="appears_on_payslip">True</field>
+    </record>
+</odoo>
