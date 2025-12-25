@@ -1,0 +1,156 @@
+{
+  "id": "100006",
+  "lastTimeSynchronized": "2025-12-04T13:54:21.335753",
+  "crNumber": "1712390",
+  "companyNameArabic": "شركة نماء لتوزيع الكهرباء",
+  "companyNameEnglish": "Nama Electricity Distribution Company",
+  "legalType": "CJSC",
+  "legalTypeEn": "Closed Joint Stock Company",
+  "legalTypeAr": "شركة مساهمة عمانية مقفلة",
+  "zone": "None",
+  "crStatus": "ACTIVE",
+  "crStatusEn": "Active",
+  "crStatusAr": "نشط",
+  "capital": {
+    "cashCapital": 200000000.0,
+    "assetCapital": 0.0,
+    "totalCapital": 200000000.0,
+    "shareValue": 1.0,
+    "totalShares": 200000000.0,
+    "capitalVerified": true
+  },
+  "address": {
+    "id": 100018,
+    "wayNumber": "0",
+    "buildingNumber": "0",
+    "townNameAr": "مرتفعات المطار",
+    "townNameEn": "Murtafaat Al Matar",
+    "townCode": "01050058",
+    "stateNameAr": "السيب",
+    "stateNameEn": "Al Seeb",
+    "stateCode": "0105",
+    "governorateNameAr": "محافظة مسقط",
+    "governorateNameEn": "Muscat Governorate",
+    "governorateCode": "01",
+    "postalCode": "111",
+    "poBox": "1721"
+  },
+  "contactDetails": {
+    "id": 100024,
+    "phone": "None",
+    "fax": "None",
+    "email": "Records@distribution.nama.om",
+    "mobile": "96892415783"
+  },
+  "declaredActivities": [
+    {
+      "id": 100047,
+      "crNumber": "1712390",
+      "isicCode": "422005",
+      "isicVersion": "4.0",
+      "nameAr": "إقامة وإصلاح محطات الطاقة الكهربائية والمحولات ومحطات الاتصالات السلكية واللاسلكية والرادار",
+      "nameEn": "Construction and repair of power, transformer, telecommunication and radar plants",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100048,
+      "crNumber": "1712390",
+      "isicCode": "432101",
+      "isicVersion": "4.0",
+      "nameAr": "تركيب وتمديد واصلاح الاعمال الكهربائية",
+      "nameEn": "Electrical Installations Work.",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100049,
+      "crNumber": "1712390",
+      "isicCode": "422002",
+      "isicVersion": "4.0",
+      "nameAr": "مقاولات إنشاء شبكات ومحطات المياه والكهرباء والهاتف",
+      "nameEn": "Construction of water, electricity amd telephone networks and stations",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100050,
+      "crNumber": "1712390",
+      "isicCode": "521002",
+      "isicVersion": "4.0",
+      "nameAr": "مستودع البضائع",
+      "nameEn": "Goods warehouses",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100051,
+      "crNumber": "1712390",
+      "isicCode": "841301",
+      "isicVersion": "4.0",
+      "nameAr": "إدارة الصالات",
+      "nameEn": "Management of lounges",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100052,
+      "crNumber": "1712390",
+      "isicCode": "701001",
+      "isicVersion": "4.0",
+      "nameAr": "مكتب إداري",
+      "nameEn": "Management offices",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100053,
+      "crNumber": "1712390",
+      "isicCode": "681004",
+      "isicVersion": "4.0",
+      "nameAr": "المخازن التجارية العامة",
+      "nameEn": "Self-storage facilities",
+      "registrationDate": "None"
+    },
+    {
+      "id": 100054,
+      "crNumber": "1712390",
+      "isicCode": "351002",
+      "isicVersion": "4.0",
+      "nameAr": "نقل الطاقة الكهربائية وتوزيعها",
+      "nameEn": "Electric power transmission and distribution",
+      "registrationDate": "None"
+    }
+  ],
+  "placesOfActivity": [
+    {
+      "poaCode": "45836712",
+      "registrationDate": "None",
+      "address": {
+        "id": 108404,
+        "townNameAr": "حيل فرق",
+        "townNameEn": "Hayl Farq",
+        "townCode": "05010086",
+        "stateNameAr": "نزوى",
+        "stateNameEn": "Nizwa",
+        "stateCode": "0501",
+        "governorateNameAr": "محافظة الداخلية",
+        "governorateNameEn": "Al Dakhiliyah Governorate",
+        "governorateCode": "05",
+        "postalCode": "0",
+        "poBox": "0"
+      },
+      "activities": [
+        {
+          "isicCode": "701001",
+          "isicVersion": "4.0",
+          "nameAr": "مكتب إداري",
+          "nameEn": "Management offices",
+          "registrationDate": "None",
+          "subjectToLicensing": true,
+          "licenseObtained": true,
+          "licenseNumber": "L1676679",
+          "licenseDate": "None"
+        }
+      ]
+    }
+  ],
+  "signatories": [],
+  "investors": [],
+  "zoneNameEn": "Murtafaat Al Matar",
+  "zoneNameAr": "مرتفعات المطار"
+}
